@@ -1,0 +1,13 @@
+{
+  "name": "zzaim",
+  "version": "1.0.0",
+  "description": "Korean K-12 lesson plan assistant. Search the 2022 national curriculum, draft and validate lesson plans against the official form, and export them to HWPX, DOCX, or PPTX.",
+  "author": {
+    "name": "ZZAIM",
+    "url": "https://zzaim.vercel.app"
+  },
+  "homepage": "https://zzaim.vercel.app",
+  "repository": "https://github.com/zzaim-app/zzaim-plugin",
+  "license": "MIT",
+  "keywords": ["zzaim", "zzaim lesson plan", "zzaim 지도안", "zzaim curriculum"]
+}

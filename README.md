@@ -82,25 +82,24 @@ than `search_curriculum`. The bare names below are what the server registers.
 
 | Tool | What it does |
 |---|---|
-| `list_my_documents` | List the user's saved documents. It is the only tool that reveals a `workspace_id` — **but only alongside an existing document.** A user with no saved documents gets a bare "no documents" reply and no id. |
+| `list_my_documents` | List the user's saved documents. It can reveal a `workspace_id` — **but only alongside an existing document.** A user with no saved documents gets a bare "no documents" reply and no id. |
 | `get_document` | Read one of the user's saved documents. |
-| `save_to_zzaim` | Save a document. Requires `kind` (`lesson-plan` \| `slides` \| `worksheet`), `title`, `content`, and a **`workspace_id`** — all four are mandatory. |
+| `save_to_zzaim` | Save a document. Requires `kind` (`lesson-plan` \| `slides` \| `worksheet`), `title`, and `content`. `workspace_id` is optional; if omitted, the server uses the first workspace from `/api/workspace`. |
 | `generate_docx` | Export to DOCX. Applies to **`lesson-plan` or `worksheet`** only, and requires the matching `kind` argument. |
 | `generate_hwpx` | Export to **HWPX** for Hancom Office. Applies to **`lesson-plan`** only. |
 | `generate_pptx` | Export to PPTX. Applies to **`slides` documents only** — it cannot render a lesson plan. |
 
 Export links are signed URLs that expire after one hour.
 
-### ⚠️ First-run limitation
+### ⚠️ Workspace selection
 
-`save_to_zzaim` requires a `workspace_id`, and no MCP tool creates or lists workspaces on
-its own. `list_my_documents` only surfaces an id next to a document that already exists,
-so **a user whose account has no saved documents yet cannot get a `workspace_id` through
-MCP.** They need to open <https://zzaim.vercel.app> once — a workspace is created for
-them on Google sign-in, and saving anything there makes the id visible to the connector
-from then on.
+`save_to_zzaim` accepts an optional `workspace_id`. If it is omitted, the server uses the
+first workspace returned by `/api/workspace`. If the account has no workspaces, saving
+fails with an error that tells the user to create a workspace first at
+<https://zzaim.vercel.app>.
 
-Agents must not guess or fabricate a workspace id.
+When a user intends a particular workspace, pass its `workspace_id` explicitly. Agents
+must not guess or fabricate a workspace id.
 
 ### Export readiness is enforced, not guessed
 

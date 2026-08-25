@@ -42,17 +42,17 @@ or token — authentication happens in the OAuth flow, outside the conversation.
      different acceptance rules, and the tool says so itself. If `save_to_zzaim` later
      rejects the document, fix what **its** message names — not the validator's — and
      save again. Do not resend identical content.
-4. **Get a `workspace_id`.** `save_to_zzaim` requires one and there is no default.
-   Call `list_my_documents` — it reports a `workspace_id` next to each existing document.
-   - If it replies that there are no saved documents, **you cannot get an id through MCP**:
-     no tool creates or lists workspaces. Stop and tell the user to open
-     <https://zzaim.vercel.app> once and save any document there; after that the id is
-     visible to the connector. Say this plainly instead of retrying.
+4. **Choose a workspace when needed.** `save_to_zzaim` accepts an optional
+   `workspace_id`. If it is omitted, the server uses the first workspace returned by
+   `/api/workspace`. When the user intends a particular workspace, pass its `workspace_id`
+   explicitly.
+   - If saving reports that there are no workspaces, stop and tell the user to create a
+     workspace first at <https://zzaim.vercel.app>; do not retry until they have done so.
    - ⛔ Never guess, reuse, or fabricate a workspace id.
 5. **Show the draft, then save.** Let the user see the plan before writing to their
-   account. Then call `save_to_zzaim` with all four required arguments: `kind`
-   (`lesson-plan` here), `title`, `content`, `workspace_id`. It returns the document id
-   every exporter needs.
+   account. Then call `save_to_zzaim` with `kind` (`lesson-plan` here), `title`, and
+   `content`; include `workspace_id` when the intended workspace is known. It returns the
+   document id every exporter needs.
 6. **Export.** Match the exporter to the document kind:
    - `generate_hwpx` — **`lesson-plan` only.** The default for Korean schools.
    - `generate_docx` — `lesson-plan` or `worksheet`; pass the matching `kind`.

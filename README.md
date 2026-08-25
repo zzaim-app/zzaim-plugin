@@ -6,24 +6,25 @@ validate a lesson plan against the official form, and export the result to **HWP
 (Hancom Office, the format Korean schools actually submit), **DOCX**, or **PPTX**.
 
 - Product: <https://zzaim.vercel.app>
-- MCP endpoint: `https://lovelymango-zzaim-mcp-hub.hf.space/mcp-claude/v2`
+- MCP endpoint: `https://mcp.zzaim.jhlim.dev/mcp-claude/v2`
 - Transport: Streamable HTTP
 - Auth: OAuth 2.0 + PKCE with Dynamic Client Registration — see [Authentication](#authentication)
 
 ## Who operates this
 
-ZZAIM operates both the product and the MCP server. The server runs on a Hugging Face
-Space under our maintainer's HF account, so the hostname carries that account's
-namespace rather than the product name:
+ZZAIM operates both the product and the MCP server. The endpoint runs on a domain we
+control, served by a Hugging Face Space under our maintainer's HF account:
 
 | | |
 |---|---|
 | Product | <https://zzaim.vercel.app> |
-| MCP server | <https://huggingface.co/spaces/lovelymango/zzaim-mcp-hub> |
+| MCP endpoint | `https://mcp.zzaim.jhlim.dev/mcp-claude/v2` |
+| Hosting Space | <https://huggingface.co/spaces/lovelymango/zzaim-mcp-hub> |
 | Plugin source | <https://github.com/zzaim-app/zzaim-plugin> |
 
-The hostname will change only via a normal plugin update (a new pinned commit), never
-silently.
+That Space also answers on its default `*.hf.space` hostname, and both names reach the
+same server. The endpoint above is the canonical one, and it will change only via a
+normal plugin update (a new pinned commit), never silently.
 
 ## Why HWPX matters
 
@@ -45,7 +46,7 @@ rather than assuming one — see [SKILL.md](./skills/zzaim-lesson-plan/SKILL.md)
 
 1. Go to <https://grok.com/connectors>
 2. **New Connector** → **Custom**
-3. Enter `https://lovelymango-zzaim-mcp-hub.hf.space/mcp-claude/v2`
+3. Enter `https://mcp.zzaim.jhlim.dev/mcp-claude/v2`
 4. Complete the sign-in prompt. You will be redirected to ZZAIM's consent screen,
    which lists exactly what the connector may do before you approve.
 

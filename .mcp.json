@@ -2,7 +2,7 @@
   "mcpServers": {
     "zzaim": {
       "type": "http",
-      "url": "https://lovelymango-zzaim-mcp-hub.hf.space/mcp-claude/v2"
+      "url": "https://mcp.zzaim.jhlim.dev/mcp-claude/v2"
     }
   }
 }

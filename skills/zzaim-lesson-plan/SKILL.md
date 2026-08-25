@@ -47,7 +47,7 @@ or token — authentication happens in the OAuth flow, outside the conversation.
    `/api/workspace`. When the user intends a particular workspace, pass its `workspace_id`
    explicitly.
    - If saving reports that there are no workspaces, stop and tell the user to create a
-     workspace first at <https://zzaim.vercel.app>; do not retry until they have done so.
+     workspace first at <https://zzaim.jhlim.dev>; do not retry until they have done so.
    - ⛔ Never guess, reuse, or fabricate a workspace id.
 5. **Show the draft, then save.** Let the user see the plan before writing to their
    account. Then call `save_to_zzaim` with `kind` (`lesson-plan` here), `title`, and

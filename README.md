@@ -5,7 +5,7 @@ agent to the ZZAIM MCP server so it can search the Korean national curriculum, d
 validate a lesson plan against the official form, and export the result to **HWPX**
 (Hancom Office, the format Korean schools actually submit), **DOCX**, or **PPTX**.
 
-- Product: <https://zzaim.vercel.app>
+- Product: <https://zzaim.jhlim.dev>
 - MCP endpoint: `https://mcp.zzaim.jhlim.dev/mcp-claude/v2`
 - Transport: Streamable HTTP
 - Auth: OAuth 2.0 + PKCE with Dynamic Client Registration — see [Authentication](#authentication)
@@ -17,7 +17,7 @@ control, served by a Hugging Face Space under our maintainer's HF account:
 
 | | |
 |---|---|
-| Product | <https://zzaim.vercel.app> |
+| Product | <https://zzaim.jhlim.dev> |
 | MCP endpoint | `https://mcp.zzaim.jhlim.dev/mcp-claude/v2` |
 | Hosting Space | <https://huggingface.co/spaces/lovelymango/zzaim-mcp-hub> |
 | Plugin source | <https://github.com/zzaim-app/zzaim-plugin> |
@@ -97,7 +97,7 @@ Export links are signed URLs that expire after one hour.
 `save_to_zzaim` accepts an optional `workspace_id`. If it is omitted, the server uses the
 first workspace returned by `/api/workspace`. If the account has no workspaces, saving
 fails with an error that tells the user to create a workspace first at
-<https://zzaim.vercel.app>.
+<https://zzaim.jhlim.dev>.
 
 When a user intends a particular workspace, pass its `workspace_id` explicitly. Agents
 must not guess or fabricate a workspace id.
@@ -135,7 +135,7 @@ Endpoints the server calls, in full:
 
 | Host | Why |
 |---|---|
-| `zzaim.vercel.app` | Our application API — documents, templates, export tokens |
+| `zzaim.jhlim.dev` | Our application API — documents, templates, export tokens |
 | `lovelymango-zzaim-search.hf.space` | Our own curriculum search service |
 | `*.supabase.co` | Our own managed Postgres and authorization server |
 
@@ -146,8 +146,8 @@ Endpoints the server calls, in full:
   are used to serve that user.
 - The plugin requests no filesystem, shell, or network permission of its own beyond the
   MCP endpoint above. It ships no executable code and runs no install script.
-- Service terms: <https://zzaim.vercel.app/terms> · Privacy:
-  <https://zzaim.vercel.app/privacy>
+- Service terms: <https://zzaim.jhlim.dev/terms> · Privacy:
+  <https://zzaim.jhlim.dev/privacy>
 
 ## Support
 
@@ -157,5 +157,5 @@ Issues: <https://github.com/zzaim-app/zzaim-plugin/issues>
 
 **MIT covers this repository** — the manifests and the skill. It does not license the
 ZZAIM service, which is governed by its own
-[terms](https://zzaim.vercel.app/terms) and [privacy policy](https://zzaim.vercel.app/privacy).
+[terms](https://zzaim.jhlim.dev/terms) and [privacy policy](https://zzaim.jhlim.dev/privacy).
 See [LICENSE](./LICENSE).
